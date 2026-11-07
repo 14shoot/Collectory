@@ -3,11 +3,25 @@ ja:
     attributes:
       post:
         body: "商品名"
-        location: "位置情報"
+        memo: "メモ"
+        location: "場所"
+        google_place_id: "地図の場所"
+        latitude: "緯度"
+        longitude: "経度"
         image: "画像"
         category: "カテゴリー"
         category_id: "カテゴリー"
         status: "公開状態"
+        kind: "投稿の種類"
+        offered_item: "譲れるもの"
+        wanted_item: "欲しいもの"
+      exchange:
+        proposal: "申請内容"
+        requester_id: "申請者"
+      review:
+        score: "評価"
+        comment: "コメント"
+        reviewer_id: "評価者"
 
   errors:
     format: "%{attribute}%{message}"

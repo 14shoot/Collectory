@@ -1,9 +1,13 @@
 <div class="container mt-4">
-    <h2 class="mb-4">DM一覧</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h3 mb-0">DM一覧</h1>
+      <%= link_to "マイページへ", user_path(current_user), class: "btn btn-outline-secondary" %>
+    </div>
+    <% if @rooms.empty? %><p class="text-secondary">まだDMはありません。相手のプロフィールや交換の詳細から相談を始められます。</p><% end %>
   
     <% @rooms.each do |room| %>
       <% other_user = room.users.find { |user| user != current_user } %>
-      <% last_message = room.messages.order(created_at: :desc).first %>
+      <% last_message = room.messages.max_by { |message| [message.created_at, message.id] } %>
   
       <%= link_to room_path(room), class: "text-decoration-none text-dark" do %>
         <div class="card mb-3 p-3">
@@ -19,11 +23,16 @@
                             class: "rounded-circle me-3" %>
             <% end %>
   
-            <div>
-              <strong><%= other_user&.name %></strong>
+            <div class="flex-grow-1" style="min-width: 0;">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <strong><%= other_user&.name %></strong>
+                <% if @trading_partner_ids.include?(other_user&.id) %>
+                  <span class="badge bg-light text-dark border">交換中</span>
+                <% end %>
+              </div>
   
               <% if last_message %>
-                <p class="mb-0 text-muted">
+                <p class="mb-0 text-muted text-truncate">
                   <%= last_message.content %>
                 </p>
   
@@ -31,7 +40,7 @@
                   <%= last_message.created_at.strftime("%Y/%m/%d %H:%M") %>
                 </small>
               <% else %>
-                <p class="mb-0 text-muted">
+                <p class="mb-0 text-muted text-truncate">
                   まだメッセージはありません
                 </p>
               <% end %>

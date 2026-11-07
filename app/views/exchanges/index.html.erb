@@ -1,0 +1,33 @@
+<div class="cover-index">
+  <div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <h1 class="h3 mb-0">交換の状況</h1>
+      <%= link_to "マイページへ", user_path(current_user), class: "btn btn-outline-secondary" %>
+    </div>
+    <nav class="nav nav-tabs nav-fill mb-4" aria-label="交換の分類">
+      <% [["action", "対応が必要"], ["ongoing", "進行中"], ["finished", "終了"]].each do |key, label| %>
+        <%= link_to exchanges_path(tab: key), class: "nav-link text-dark #{@tab == key ? 'active fw-bold border-bottom border-dark border-3' : ''}", aria: { current: @tab == key ? "page" : nil } do %>
+          <%= label %> <span class="badge bg-light text-dark"><%= @tab_counts.fetch(key) %></span>
+        <% end %>
+      <% end %>
+    </nav>
+    <p class="small text-secondary"><%= {"action" => "自分の承認・完了確認・評価が必要な交換です。", "ongoing" => "相手の承認や完了確認を待っている交換です。", "finished" => "評価済み・見送り・キャンセルになった交換です。"}.fetch(@tab) %></p>
+    <% if @exchanges.empty? %>
+      <div class="card p-4"><p><%= {"action" => "今、対応が必要な交換はありません。", "ongoing" => "進行中の交換はありません。", "finished" => "終了した交換はありません。"}.fetch(@tab) %></p><%= link_to "交換募集を探す →", offers_posts_path, class: "link-dark" %></div>
+    <% end %>
+    <% @exchanges.each do |exchange| %>
+      <article class="card p-3 p-md-4 mb-3">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+          <span class="badge bg-light text-dark border"><%= exchange_status_label(exchange) %></span>
+          <small class="text-secondary"><%= exchange.owner_id == current_user.id ? "届いた申請" : "送った申請" %> ・ 更新 <%= exchange.updated_at.strftime("%Y/%m/%d %H:%M") %></small>
+        </div>
+        <h2 class="h5"><%= link_to exchange.post.body, exchange_path(exchange), class: "link-dark" %></h2>
+        <p class="mb-2">相手：<%= link_to exchange.partner_for(current_user).name, user_path(exchange.partner_for(current_user)), class: "link-secondary" %></p>
+        <p class="bg-light rounded p-3 mb-3"><%= exchange_next_step(exchange, current_user) %></p>
+        <div><%= link_to exchange_list_action_label(exchange, current_user), exchange_path(exchange), class: "btn btn-outline-dark" %></div>
+      </article>
+    <% end %>
+    <%= paginate @exchanges %>
+  </div>
+  <%= link_to "交換を募集する", new_post_path(kind: "exchange_offer"), class: "btn btn-success post-create-floating" %>
+</div>

@@ -21,10 +21,11 @@
   
                 <div class="draft-info">
   
+                  <small><%= post.exchange_offer? ? "交換募集" : "販売情報" %></small>
                   <p class="draft-title">
                     <%= post.body %>
                   </p>
-  
+  ボタンとか
                   <p class="draft-date">
                     最終更新：
                     <%= post.updated_at.strftime("%Y/%m/%d %H:%M") %>

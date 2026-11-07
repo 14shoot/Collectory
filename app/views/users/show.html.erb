@@ -1,61 +1,101 @@
-<div class="cover-user-show">
-    <div class="container d-flex flex-column align-items-center">
-      <div class="row mt-5">
-        <% if user_signed_in? && @user == current_user %>
-       　 <h1 class="font-weight-normal">マイページ</h1>
+<div class="profile-dashboard py-4 py-md-5">
+  <div class="container">
+    <% own_profile = @user == current_user %>
+    <h1 class="h3 mb-4"><%= own_profile ? "マイページ" : "#{@user.name}さんのページ" %></h1>
+
+    <section class="dashboard-panel dashboard-profile mb-4" aria-label="プロフィール">
+      <%= image_tag(@user.profile_image.attached? ? @user.profile_image : "no_image.svg", class: "dashboard-avatar", alt: "#{@user.name}のプロフィール画像") %>
+      <div class="dashboard-bio">
+        <h2 class="h4 fw-bold"><%= @user.name %></h2>
+        <p class="dashboard-description"><%= @user.profile.presence || "自己紹介はまだありません。" %></p>
+        <div class="d-flex flex-wrap gap-3 small">
+          <%= link_to "フォロー #{@following_users.count}", follows_user_path(@user), class: "link-secondary" %>
+          <%= link_to "フォロワー #{@follower_users.count}", followers_user_path(@user), class: "link-secondary" %>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <% if own_profile %>
+          <%= link_to "プロフィール編集", edit_user_path(@user), class: "btn btn-outline-secondary" %>
+        <% elsif current_user.following?(@user) %>
+          <%= link_to "DMを送る", rooms_path(user_id: @user.id), data: { turbo_method: :post }, class: "btn btn-outline-secondary" %>
+          <%= link_to "フォローを外す", user_relationship_path(@user), data: { turbo_method: :delete }, class: "btn btn-outline-secondary" %>
         <% else %>
-        　<h1 class="font-weight-normal"><%= @user.name %>さんのページ</h1>
+          <%= link_to "フォローする", user_relationship_path(@user), data: { turbo_method: :post }, class: "btn btn-dark" %>
         <% end %>
       </div>
-      <% if user_signed_in? && @user == current_user %>
-        <p class="d-flex align-self-end">
-            <%= link_to "プロフィール編集", edit_user_path(@user), class: "btn btn-success" %>
-        </p>
-      <% end %>
-      <% if user_signed_in? && current_user != @user %>
-      <% if current_user.following?(@user) %>
-        <p class="d-flex align-self-end">
-          <%= link_to "DMを送る",
-            rooms_path(user_id: @user.id),
-            data: { turbo_method: :post },
-            class: "btn btn-primary" %>
-          <%= link_to 'フォロー外す', user_relationship_path(@user.id),  data: { turbo_method: :delete }, class: "btn btn-danger" %>
-        </p>
-        <% else %>
-        <p class="d-flex align-self-end">
-          <%= link_to 'フォローする', user_relationship_path(@user.id),  data: { turbo_method: :post }, class:"btn btn-success" %>
-        </p>
-      <% end %>
-    <% end %>
-    <div class="d-flex w-100">
-      <% if @user.profile_image.attached? %>
-      <%= image_tag @user.profile_image, size: "100x100", class: "mb-3 profile-img" %>
-    <% else %>
-      <%= image_tag "no_image.svg", size: "100x100", class: "mb-3 profile-img" %>
-    <% end %>
-      <h4 class="ml-3 mb-3 card w-100 profile"><%= @user.profile %></h4>
+    </section>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6">
+        <a href="#profile-posts" class="dashboard-stat dashboard-stat-posts">
+          <span>投稿<%= "（下書きを含む）" if own_profile %></span>
+          <span><strong><%= number_with_delimiter(@posts.total_count) %></strong> 件</span>
+        </a>
+      </div>
+      <div class="col-6">
+        <div class="dashboard-stat dashboard-stat-likes" id="received-favorites">
+          <span>♡ もらったいいね</span>
+          <span><strong><%= number_with_delimiter(@received_favorites_count) %></strong> 件</span>
+        </div>
+      </div>
     </div>
-    <div class="d-flex">
-      <%= link_to follows_user_path(@user) do %>
-        <h6>フォロー<%= @following_users.count %></h6>
-      <% end %>  
-      <%= link_to followers_user_path(@user) do %>
-        <h6>フォロワー<%= @follower_users.count %></h6>
-      <% end %>
-    </div>
-      <div class="row mt-5 index-left w-100">
-        <% @posts.each do |post| %>
-          <div class="one-post col-sm-3 mb-3">
-            <%= link_to post_path(post) do %>
-              <% if post.image.attached? %>
-                <%= image_tag post.image, class: "post-thumb" %>
-              <% end %>
-           　 <p class="caption mb-0"><%= post.location %></p>
-           　 <p class="caption"><%= "#{post.comments.count} コメント" %></p>
+
+    <% if own_profile %>
+      <nav class="row g-3 mb-4" aria-label="自分の活動">
+        <% [["下書き一覧", "作成途中の投稿を確認", drafts_posts_path, "✎"], ["DM一覧", "メッセージを確認", rooms_path, "✉"], ["交換の状況", "申請・進行中の交換を確認", exchanges_path, "⇄"]].each do |label, description, path, icon| %>
+          <div class="col-12 col-md-4">
+            <%= link_to path, class: "dashboard-action dashboard-panel" do %>
+              <span class="dashboard-action-icon" aria-hidden="true"><%= icon %></span>
+              <span><strong class="d-block"><%= label %></strong><small class="text-secondary"><%= description %></small></span>
+              <span class="ms-auto" aria-hidden="true">›</span>
             <% end %>
           </div>
         <% end %>
-      </div>
-      <%= paginate @posts %>
-    </div>
+      </nav>
+      <div class="text-end mb-4"><%= link_to "ユーザーを探す →", users_path, class: "link-secondary" %></div>
+    <% end %>
+
+    <section id="profile-posts" aria-label="最近の投稿">
+      <h2 class="h4 mb-3">最近の投稿</h2>
+      <% if @posts.empty? %>
+        <p class="dashboard-panel text-secondary">表示できる投稿はありません。</p>
+      <% end %>
+      <% @posts.each do |post| %>
+        <%= link_to post_path(post), class: "dashboard-post dashboard-panel mb-3" do %>
+          <%= image_tag(post.image.attached? ? post.image : "no_image.svg", class: "dashboard-post-photo", alt: post.body, loading: "lazy") %>
+          <div class="dashboard-post-info">
+            <div class="d-flex flex-wrap gap-2 mb-1">
+              <span class="badge bg-light text-dark border"><%= post.exchange_offer? ? "交換募集" : "販売情報" %></span>
+              <% if post.draft? %><span class="badge text-bg-secondary">下書き</span><% end %>
+            </div>
+            <h3 class="h6 fw-bold mb-1"><%= post.body %></h3>
+            <% if post.information? %><p class="small text-secondary mb-1">📍 <%= post.location %></p><% end %>
+            <div class="d-flex flex-wrap gap-3 small text-secondary">
+              <time datetime="<%= post.created_at.iso8601 %>"><%= post.created_at.strftime("%Y/%m/%d") %></time>
+              <span>♡ <%= post.favorites.size %></span>
+              <span><%= post.comments.size %> コメント</span>
+            </div>
+          </div>
+          <span class="ms-auto" aria-hidden="true">›</span>
+        <% end %>
+      <% end %>
+      <div class="d-flex justify-content-center mt-4"><%= paginate @posts %></div>
+    </section>
+
+    <section id="reviews" class="dashboard-panel mt-5" aria-label="取引の評価">
+      <h2 class="h4">取引の評価</h2>
+      <% if @user.received_reviews.exists? %>
+        <p>平均 <%= @user.received_reviews.average(:score).round(1) %> / 5（<%= @user.received_reviews.count %>件）</p>
+        <% @reviews.each do |review| %>
+          <div class="border-top py-3">
+            <p class="mb-1"><%= link_to review.reviewer.name, user_path(review.reviewer) %>：<%= review.score %>点</p>
+            <p class="dashboard-description mb-0"><%= review.comment %></p>
+          </div>
+        <% end %>
+        <%= paginate @reviews, param_name: :reviews_page %>
+      <% else %>
+        <p class="text-secondary mb-0">まだ評価はありません。</p>
+      <% end %>
+    </section>
   </div>
+</div>

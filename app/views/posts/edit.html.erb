@@ -1,7 +1,7 @@
 <div class="cover-show">
   <div class="container py-5">
 
-    <h1 class="text-center mb-5">投稿編集</h1>
+    <h1 class="text-center mb-5"><%= @post.exchange_offer? ? "交換募集を編集" : "販売情報を編集" %></h1>
 
     <% if @post.errors.any? %>
       <div class="alert alert-danger">
@@ -20,6 +20,7 @@
         <div class="post-card">
 
           <%= form_with model: @post, local: true do |f| %>
+        <%= render "exchange_fields", f: f %>
 
             <!-- 現在の画像 -->
             <% if @post.image.attached? %>
@@ -42,7 +43,7 @@
 
             <!-- 商品情報 -->
             <div class="post-info-item">
-              <h3 class="post-info-title">商品情報</h3>
+              <%= f.label :body, (@post.exchange_offer? ? "商品名（譲れるもの）" : "商品名"), class: "post-info-title" %>
 
               <%= f.text_field :body,
                   class: "form-control" %>
@@ -62,16 +63,11 @@
             </div>
 
 
-            <!-- 位置情報 -->
-            <div class="post-info-item">
-              <h3 class="post-info-title">位置情報</h3>
+        <%= render "memo_field", f: f %>
 
-              <%= f.text_field :location,
-                  class: "form-control" %>
-            </div>
+        <%= render "location_picker", f: f if @post.information? %>
 
-
-            <!-- 投稿日 -->
+        <!-- 投稿日 -->
             <div class="post-info-item">
               <h3 class="post-info-title">投稿日</h3><p class="post-info-text"><%= @post.created_at.strftime("%Y/%m/%d %H:%M") %></p>
             </div>
@@ -101,7 +97,7 @@
               <% end %>
 
               <%= link_to "キャンセル",
-                drafts_posts_path,
+                (@post.draft? ? drafts_posts_path : post_path(@post)),
                 class: "btn btn-outline-secondary" %>
 
             </div>

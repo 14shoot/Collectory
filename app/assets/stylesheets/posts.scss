@@ -19,7 +19,8 @@
   .post-detail {
     width: 100%;
     height: 350px;
-    object-fit: cover;
+    object-fit: contain;
+    background-color: #f8f9fa;
     border-radius: 10px;
     margin-bottom: 25px;
   }
@@ -286,3 +287,231 @@
   .draft-actions .btn {
     flex: 1;
   }
+
+// 一覧カードの投稿種類を色と文字で区別する
+.cover-index .post-kind-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px 8px 0 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.cover-index .post-kind-banner--information {
+  background-color: #176b46;
+}
+
+.cover-index .post-kind-banner--exchange {
+  background-color: #914508;
+}
+
+.cover-index .post-kind-status {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #914508;
+  font-size: 12px;
+}
+
+
+.cover-index {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+}
+
+.cover-index .post-create-floating {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 1030;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 575px) {
+  .cover-index .post-create-floating {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+  }
+}
+
+
+.location-result {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #dce4de;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.location-result-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+  color: #26352d;
+  text-decoration: none;
+}
+
+.location-result-main:hover,
+.location-result-main:focus-visible {
+  color: #176b46 !important;
+  text-decoration: none;
+}
+
+.location-result-main:hover .location-result-name {
+  text-decoration: underline;
+}
+
+.location-result-photo {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.location-result-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.location-result-name {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.location-result-address {
+  margin: 0 0 10px;
+  color: #526158;
+  font-size: 14px;
+}
+
+.location-result-product {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.location-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: #626b65;
+}
+
+.location-result-actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 575px) {
+  .location-result {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .location-result-main {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .location-result-photo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .location-result-name {
+    font-size: 18px;
+  }
+
+  .location-result-actions {
+    text-align: right;
+  }
+}
+
+
+.exchange-result {
+  display: block;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+}
+
+.exchange-result:hover,
+.exchange-result:focus-visible {
+  color: #333 !important;
+  text-decoration: none;
+  border-color: #6c757d;
+}
+
+.exchange-result-items {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.exchange-result-label {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #62676c;
+}
+
+.exchange-result-photo {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f8f9fa;
+  border-radius: 4px;
+  margin-bottom: 0;
+}
+
+.exchange-result-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+}
+
+.exchange-result-conditions {
+  margin: 0;
+  padding: 12px;
+  border-radius: 4px;
+  background: #f8f9fa;
+  min-width: 0;
+}
+
+.exchange-result-conditions > div + div {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #dee2e6;
+}
+
+@media (max-width: 575px) {
+  .exchange-result { padding: 14px; }
+  .exchange-result-items { gap: 8px; }
+  .exchange-result-photo { height: 140px; }
+}

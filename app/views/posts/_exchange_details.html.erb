@@ -1,0 +1,43 @@
+<% if post.exchange_offer? %>
+  <section class="card border-danger border-2 p-4" id="exchange-application" aria-label="交換の申請">
+    <h2 class="h4 fw-bold text-danger">交換の申請</h2>
+    <% if post.user != current_user && post.accepting_exchanges? %>
+      <p>上の商品・交換条件を確認してから、申請内容を入力してください。</p>
+    <% end %>
+    <% if post.user == current_user %>
+      <% if post.committed_exchange? %><p>交換中・交換完了の募集内容は変更・削除できません。</p><% end %>
+      <%= link_to "届いた申請を確認", exchanges_path, class: "btn btn-outline-danger" %>
+    <% else %>
+      <% existing = post.exchanges.find_by(requester: current_user) %>
+      <% if existing && !existing.reapplicable_by?(current_user) %>
+        <%= link_to "申請内容を確認", exchange_path(existing), class: "btn btn-outline-danger" %>
+      <% elsif post.accepting_exchanges? %>
+        <%= form_with url: post_exchanges_path(post), scope: :exchange,
+            data: { controller: "exchange-confirmation", action: "submit->exchange-confirmation#review turbo:before-cache@document->exchange-confirmation#close" } do |f| %>
+          <%= f.label :proposal, "交換に出せるもの・希望する受け渡し方法（500文字以内）", class: "form-label" %>
+          <%= f.text_area :proposal, rows: 4, required: true, maxlength: 500, class: "form-control mb-3", data: { exchange_confirmation_target: "proposal" } %>
+          <p class="small text-secondary">次に確認画面が表示されます。確認するまで申請は送信されません。</p>
+          <%= f.submit(existing ? "再申請の内容を確認" : "申請内容を確認", class: "btn btn-danger btn-lg w-100") %>
+          <dialog data-exchange-confirmation-target="dialog" aria-labelledby="exchange-confirmation-title"
+              class="border rounded p-4" style="width: min(560px, calc(100% - 32px)); max-height: 85dvh; overflow-y: auto;">
+            <h2 id="exchange-confirmation-title" class="h4 mb-4" tabindex="-1" data-exchange-confirmation-target="heading">この内容で申請しますか？</h2>
+            <dl>
+              <dt>相手が譲れるもの</dt>
+              <dd style="overflow-wrap: anywhere;"><%= post.offered_item.presence || post.body %></dd>
+              <dt>相手が欲しいもの</dt>
+              <dd style="overflow-wrap: anywhere;"><%= post.wanted_item %></dd>
+              <dt>あなたの申請内容</dt>
+              <dd class="bg-light rounded p-3 mt-2" style="white-space: pre-wrap; overflow-wrap: anywhere;" data-exchange-confirmation-target="preview"></dd>
+            </dl>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-action="exchange-confirmation#edit">修正する</button>
+              <%= f.submit "申請を送信する", class: "btn btn-danger", data: { exchange_confirmation_target: "send", turbo_submits_with: "送信中…" } %>
+            </div>
+          </dialog>
+        <% end %>
+      <% else %>
+        <p class="text-secondary mb-0">この募集の受付は終了しています。</p>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>

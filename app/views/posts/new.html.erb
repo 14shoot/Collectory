@@ -3,7 +3,7 @@
 
     <div class="new-post-card mx-auto">
 
-      <h1 class="text-center mb-4">新規投稿</h1>
+      <h1 class="text-center mb-4"><%= @post.exchange_offer? ? "交換を募集する" : "見つけた情報を投稿" %></h1>
       <div class="text-end mb-4">
         <%= link_to "下書き一覧",
         drafts_posts_path,
@@ -23,6 +23,7 @@
       <% end %>
 
       <%= form_with model: @post, local: true do |f| %>
+        <%= render "exchange_fields", f: f %>
 
         <!-- カテゴリー -->
         <div class="mb-4">
@@ -38,21 +39,16 @@
 
         <!-- 商品名 -->
         <div class="mb-4">
-          <%= f.label :body, "商品名", class: "form-label" %>
+          <%= f.label :body, (@post.exchange_offer? ? "商品名（譲れるもの）" : "商品名"), class: "form-label" %>
 
           <%= f.text_field :body,
               class: "form-control",
               placeholder: "商品名を入力してください" %>
         </div>
 
-        <!-- 位置情報 -->
-        <div class="mb-4">
-          <%= f.label :location, "位置情報", class: "form-label" %>
+        <%= render "memo_field", f: f %>
 
-          <%= f.text_field :location,
-              class: "form-control",
-              placeholder: "例：東京都杉並区" %>
-        </div>
+        <%= render "location_picker", f: f if @post.information? %>
 
         <!-- 画像 -->
         <div class="mb-4">
@@ -73,7 +69,6 @@
               name: "post[status]",
               value: "draft",
               class: "btn btn-outline-secondary flex-fill" %>
-        </div>
         </div>
       <% end %>
 

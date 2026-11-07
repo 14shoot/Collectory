@@ -1,0 +1,7 @@
+<div class="mb-4">
+  <%= f.label :memo, "メモ（任意）", class: "form-label" %>
+  <%= f.text_area :memo, rows: 4, maxlength: 100, class: "form-control",
+      placeholder: (f.object.exchange_offer? ? "例：青色のキャラクター希望。手渡しで交換希望です。" : "例：2階のおもちゃ売り場、レジ横にありました。"),
+      aria: { describedby: "post-memo-help" } %>
+  <p id="post-memo-help" class="form-text"><%= f.object.exchange_offer? ? "欲しい商品の種類・交換の条件など" : "売り場など、見つけた場所の詳しい情報" %>を100文字以内で書けます。</p>
+</div>

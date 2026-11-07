@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_06_061404) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_01_010000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -65,6 +65,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_06_061404) do
     t.index ["user_id"], name: "index_entries_on_user_id"
   end
 
+  create_table "exchanges", force: :cascade do |t|
+    t.integer "cancelled_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "owner_confirmed_at"
+    t.integer "owner_id", null: false
+    t.integer "post_id", null: false
+    t.text "proposal", null: false
+    t.datetime "requester_confirmed_at"
+    t.integer "requester_id", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["cancelled_by_id"], name: "index_exchanges_on_cancelled_by_id"
+    t.index ["owner_id"], name: "index_exchanges_on_owner_id"
+    t.index ["post_id", "requester_id"], name: "index_exchanges_on_post_id_and_requester_id", unique: true
+    t.index ["post_id"], name: "index_exchanges_on_post_id"
+    t.index ["post_id"], name: "one_committed_exchange_per_post", unique: true, where: "status IN (1, 2)"
+    t.index ["requester_id"], name: "index_exchanges_on_requester_id"
+    t.check_constraint "owner_id <> requester_id", name: "exchange_different_users"
+  end
+
   create_table "favorites", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "post_id", null: false
@@ -98,11 +118,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_06_061404) do
     t.text "body", null: false
     t.integer "category_id", null: false
     t.datetime "created_at", null: false
+    t.string "google_place_id"
+    t.integer "kind", default: 0, null: false
+    t.decimal "latitude", precision: 10, scale: 7
     t.string "location", null: false
+    t.decimal "longitude", precision: 10, scale: 7
+    t.text "memo"
+    t.string "offered_item"
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
+    t.string "wanted_item"
     t.index ["category_id"], name: "index_posts_on_category_id"
+    t.index ["kind"], name: "index_posts_on_kind"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
@@ -114,6 +142,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_06_061404) do
     t.index ["followed_id"], name: "index_relationships_on_followed_id"
     t.index ["follower_id", "followed_id"], name: "index_relationships_on_follower_id_and_followed_id", unique: true
     t.index ["follower_id"], name: "index_relationships_on_follower_id"
+  end
+
+  create_table "reviews", force: :cascade do |t|
+    t.text "comment"
+    t.datetime "created_at", null: false
+    t.integer "exchange_id", null: false
+    t.integer "recipient_id", null: false
+    t.integer "reviewer_id", null: false
+    t.integer "score", null: false
+    t.datetime "updated_at", null: false
+    t.index ["exchange_id", "reviewer_id"], name: "index_reviews_on_exchange_id_and_reviewer_id", unique: true
+    t.index ["exchange_id"], name: "index_reviews_on_exchange_id"
+    t.index ["recipient_id"], name: "index_reviews_on_recipient_id"
+    t.index ["reviewer_id"], name: "index_reviews_on_reviewer_id"
+    t.check_constraint "reviewer_id <> recipient_id", name: "review_different_users"
+    t.check_constraint "score BETWEEN 1 AND 5", name: "review_score_range"
   end
 
   create_table "rooms", force: :cascade do |t|
@@ -141,6 +185,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_06_061404) do
   add_foreign_key "comments", "users"
   add_foreign_key "entries", "rooms"
   add_foreign_key "entries", "users"
+  add_foreign_key "exchanges", "posts"
+  add_foreign_key "exchanges", "users", column: "cancelled_by_id"
+  add_foreign_key "exchanges", "users", column: "owner_id"
+  add_foreign_key "exchanges", "users", column: "requester_id"
   add_foreign_key "favorites", "posts"
   add_foreign_key "favorites", "users"
   add_foreign_key "messages", "rooms"
@@ -150,4 +198,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_06_061404) do
   add_foreign_key "posts", "users"
   add_foreign_key "relationships", "users", column: "followed_id"
   add_foreign_key "relationships", "users", column: "follower_id"
+  add_foreign_key "reviews", "exchanges"
+  add_foreign_key "reviews", "users", column: "recipient_id"
+  add_foreign_key "reviews", "users", column: "reviewer_id"
 end

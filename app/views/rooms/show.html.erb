@@ -1,5 +1,31 @@
 <div class="container mt-4 pb-5">
-    <h2 class="mb-4">DM</h2>
+    <% partner = @room.users.find { |user| user.id != current_user.id } %>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="h4 mb-0"><%= partner ? "#{partner.name}さんとのDM" : "DM" %></h1>
+      <%= link_to "DM一覧へ戻る", rooms_path, class: "btn btn-outline-secondary" %>
+    </div>
+    <% if partner %><p><%= link_to "相手のプロフィール", user_path(partner), class: "link-secondary" %></p><% end %>
+    <% related_exchanges = exchanges_with_partner(partner) %>
+    <% active_exchanges = related_exchanges.select(&:accepted?) %>
+    <% if active_exchanges.any? %>
+      <section class="card p-3 mb-3" aria-label="交換中の商品">
+        <h2 class="h6 fw-bold">交換中の商品</h2>
+        <% active_exchanges.each do |exchange| %>
+          <%= link_to "#{exchange.post.body}：交換の詳細へ →", exchange_path(exchange), class: "link-dark py-2" %>
+        <% end %>
+      </section>
+    <% end %>
+    <% if related_exchanges.any? %>
+      <details class="card p-3 mb-4">
+        <summary>この相手との交換を確認</summary>
+        <ul class="mt-3 mb-0">
+          <% related_exchanges.each do |exchange| %>
+            <li class="mb-2"><%= link_to "#{exchange.post.body}（#{exchange_status_label(exchange)}）", exchange_path(exchange), class: "link-dark" %></li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+    <% if @messages.empty? %><p class="text-secondary">まだメッセージはありません。下の入力欄から相談を始めましょう。</p><% end %>
   
     <div class="dm-area mb-5">
       <% @messages.each do |message| %>
@@ -24,7 +50,7 @@
                 <% end %>
               </div>
   
-              <div class="bg-primary text-white p-3 rounded">
+              <div class="bg-dark text-white p-3 rounded dm-content">
                 <%= message.content %>
               </div>
   
@@ -54,7 +80,7 @@
                 </small>
               </div>
   
-              <div class="bg-light p-3 rounded">
+              <div class="bg-light p-3 rounded dm-content">
                 <%= message.content %>
               </div>
   
@@ -67,6 +93,14 @@
     </div>
   
     <div class="dm-form">
+      <% if @message.errors.any? %>
+        <div class="alert alert-danger" role="alert">
+          <% @message.errors[:content].each do |error| %>
+            <p class="mb-0">メッセージ<%= error %></p>
+          <% end %>
+        </div>
+      <% end %>
+
       <%= form_with model: @message,
                     url: messages_path,
                     local: true do |f| %>
@@ -77,9 +111,9 @@
           <%= f.text_area :content,
                           class: "form-control me-2",
                           rows: 2,
-                          placeholder: "メッセージを入力" %>
+                          placeholder: "メッセージを入力", required: true, aria: { label: "メッセージ" } %>
   
-          <%= f.submit "送信", class: "btn btn-primary" %>
+          <%= f.submit "送信", class: "btn btn-dark" %>
         </div>
   
       <% end %>

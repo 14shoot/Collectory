@@ -1,0 +1,74 @@
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="h3 mb-0">交換の詳細</h1>
+    <%= link_to "交換の状況へ戻る", exchanges_path, class: "btn btn-outline-secondary" %>
+  </div>
+  <section class="card p-4 mb-4" aria-label="現在の状態と次の操作">
+    <h2 class="h5">現在の状態：<%= exchange_status_label(@exchange) %></h2>
+    <p class="mb-0"><%= exchange_next_step(@exchange, current_user) %></p>
+  </section>
+  <section class="card p-4 mb-4" aria-label="交換の内容">
+  <h2 class="h4"><%= link_to @exchange.post.body, post_path(@exchange.post), class: "link-dark" %></h2>
+  <p>譲れるもの：<%= @exchange.post.offered_item %></p>
+  <p>欲しいもの：<%= @exchange.post.wanted_item %></p>
+  <p>募集者：<%= link_to @exchange.owner.name, user_path(@exchange.owner) %></p>
+  <p>申請者：<%= link_to @exchange.requester.name, user_path(@exchange.requester) %></p>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <%= link_to "相手の取引評価を見る", user_path(@exchange.partner_for(current_user), anchor: "reviews"), class: "btn btn-outline-secondary" %>
+    <%= link_to "自分が受けた評価を見る", user_path(current_user, anchor: "reviews"), class: "btn btn-outline-secondary" %>
+  </div>
+  <h3 class="h6">申請内容</h3>
+  <p style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= @exchange.proposal %></p>
+  </section>
+  <section class="card p-4 mb-4" aria-label="交換の操作">
+  <h2 class="h5 mb-3">連絡・手続き</h2>
+
+  <%= button_to "相手とDMで相談", conversation_exchange_path(@exchange), class: "btn btn-dark mb-3" %>
+
+  <% if @exchange.pending? && current_user == @exchange.owner %>
+    <%= button_to "承認する", exchange_path(@exchange), method: :patch, params: { transition: "accept" }, data: { turbo_confirm: "この申請を承認しますか？他の未承認申請は見送りになります。" }, class: "btn btn-dark mb-2" %>
+    <%= button_to "見送る", exchange_path(@exchange), method: :patch, params: { transition: "reject" }, class: "btn btn-outline-secondary mb-2" %>
+  <% end %>
+  <% if @exchange.accepted? %>
+    <p>募集者の完了確認：<%= @exchange.owner_confirmed_at ? "確認済み" : "未確認" %> ／ 申請者の完了確認：<%= @exchange.requester_confirmed_at ? "確認済み" : "未確認" %></p>
+    <p>交換品の受け渡しが終わったら完了を確認してください。双方の確認後に評価できます。</p>
+    <% confirmed = current_user == @exchange.owner ? @exchange.owner_confirmed_at : @exchange.requester_confirmed_at %>
+    <% unless confirmed %>
+      <%= button_to "交換の完了を確認する", exchange_path(@exchange), method: :patch, params: { transition: "confirm" }, data: { turbo_confirm: "交換品の受け渡しは終わりましたか？完了確認を送信します。" }, class: "btn btn-dark mb-2" %>
+    <% end %>
+  <% end %>
+  <% if @exchange.pending? || @exchange.accepted? %>
+    <%= button_to "交換をキャンセル", exchange_path(@exchange), method: :patch, params: { transition: "cancel" }, data: { turbo_confirm: "交換をキャンセルしますか？" }, class: "btn btn-outline-danger mb-3" %>
+  <% end %>
+
+  <% if @exchange.reapplicable_by?(current_user) %>
+    <div class="border rounded p-3 my-3">
+      <p>自分でキャンセルした申請です。内容を入力し直して再申請できます。</p>
+      <%= link_to "もう一度申請する", post_path(@exchange.post, anchor: "exchange-application"), class: "btn btn-danger" %>
+    </div>
+  <% end %>
+
+  </section>
+
+  <% if @review.errors.any? %>
+    <div class="alert alert-danger" role="alert"><%= @review.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <% if @exchange.completed? %>
+    <h2 class="mt-4">相手を評価</h2>
+    <% if @exchange.reviews.exists?(reviewer: current_user) %>
+      <p>この交換は評価済みです。</p>
+    <% else %>
+      <%= form_with model: [@exchange, @review] do |f| %>
+        <%= f.label :score, "評価（1：不満〜5：満足）", class: "form-label" %>
+        <%= f.select :score, (1..5).map { |score| ["#{score}点", score] }, { prompt: "選択してください" }, class: "form-select mb-3", required: true %>
+        <%= f.label :comment, "コメント（任意・300文字以内、プロフィールに公開されます）", class: "form-label" %>
+        <%= f.text_area :comment, maxlength: 300, class: "form-control mb-3" %>
+        <%= f.submit "評価を送信", class: "btn btn-dark" %>
+      <% end %>
+    <% end %>
+    <% @exchange.reviews.includes(:reviewer).each do |review| %>
+      <p class="mt-3"><%= review.reviewer.name %>：<%= review.score %>点 — <%= review.comment %></p>
+    <% end %>
+  <% end %>
+  <%= link_to "交換一覧に戻る", exchanges_path, class: "btn btn-outline-secondary mt-4" %>
+</div>

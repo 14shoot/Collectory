@@ -1,0 +1,9 @@
+<% if post.latitude.present? && post.longitude.present? %>
+  <div data-controller="place-picker" data-place-picker-api-key-value="<%= google_maps_api_key %>" data-place-picker-editable-value="false">
+    <input type="hidden" data-place-picker-target="latitude" value="<%= post.latitude %>">
+    <input type="hidden" data-place-picker-target="longitude" value="<%= post.longitude %>">
+    <div data-place-picker-target="map" style="height: 280px; width: 100%;" aria-label="投稿の場所の地図"></div>
+    <p data-place-picker-target="status" role="status" aria-live="polite" tabindex="-1"></p>
+  </div>
+<% end %>
+<%= link_to "Googleマップで開く", google_maps_place_url(post), target: "_blank", rel: "noopener noreferrer" %>

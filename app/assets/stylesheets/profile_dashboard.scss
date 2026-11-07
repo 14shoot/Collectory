@@ -1,0 +1,61 @@
+.profile-dashboard {
+  background: #f8f9fa;
+  min-height: 100vh;
+
+  > .container { max-width: 1040px; }
+
+  .dashboard-panel {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 24px;
+  }
+
+  .dashboard-profile, .dashboard-action, .dashboard-post {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .dashboard-profile { flex-wrap: wrap; }
+  .dashboard-bio { flex: 1; min-width: 180px; overflow-wrap: anywhere; }
+  .dashboard-description { white-space: pre-wrap; overflow-wrap: anywhere; color: #666; }
+  .dashboard-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+
+  .dashboard-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 22px;
+    border-radius: 6px;
+    color: #333;
+    text-decoration: none;
+    strong { font-size: 32px; }
+  }
+  .dashboard-stat-posts, .dashboard-stat-likes {
+    background: #fff;
+    border: 1px solid #dee2e6;
+  }
+
+  .dashboard-action, .dashboard-post { color: #333; text-decoration: none; }
+  .dashboard-action { padding: 18px; height: 100%; gap: 12px; }
+  .dashboard-action-icon { font-size: 26px; color: #333; }
+  .dashboard-action:hover, .dashboard-post:hover, .dashboard-stat-posts:hover {
+    color: #333 !important;
+    text-decoration: none;
+    background-color: #f1f3f5;
+  }
+  .dashboard-post { padding: 16px; }
+  .dashboard-post-photo { width: 96px; height: 80px; object-fit: contain; border-radius: 8px; background: #f8f9fa; flex-shrink: 0; }
+  .dashboard-post-info { min-width: 0; overflow-wrap: anywhere; }
+  #profile-posts, #reviews { scroll-margin-top: 240px; }
+
+  @media (max-width: 575px) {
+    .dashboard-panel { padding: 16px; }
+    .dashboard-stat { padding: 16px; font-size: 13px; }
+    .dashboard-post { gap: 12px; }
+    .dashboard-post-photo { width: 64px; height: 64px; }
+    .dashboard-avatar { width: 72px; height: 72px; }
+  }
+}

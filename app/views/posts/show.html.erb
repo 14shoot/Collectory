@@ -1,7 +1,7 @@
 <div class="cover-show">
   <div class="container py-5">
 
-    <h1 class="text-center mb-5">商品詳細</h1>
+    <h1 class="text-center mb-5"><%= @post.exchange_offer? ? "交換募集の詳細" : "販売情報の詳細" %></h1>
 
     <!-- エラーメッセージ -->
     <% if @comment.errors.any? %>
@@ -15,20 +15,60 @@
 
     <div class="row g-4">
 
-      <!-- 左側：商品情報 -->
-      <div class="col-md-6">
+      <% if @post.information? %>
+        <div class="col-12 col-md-6">
+          <% place_name, _, address = @post.location.to_s.partition(" / ") %>
+          <section class="post-card" aria-label="販売場所">
+            <h2 class="h3 fw-bold" style="overflow-wrap: anywhere;">📍 <%= place_name %></h2>
+            <% if address.present? %><p class="text-secondary"><%= address %></p><% end %>
+            <%= render "location_map", post: @post %>
+          </section>
+        </div>
+      <% end %>
+
+      <% if @post.exchange_offer? %>
+        <div class="col-12 col-md-6">
+          <section class="post-card" aria-label="譲れる商品の画像">
+            <%= image_tag(@post.image.attached? ? @post.image : "no_image.svg", class: "post-detail", alt: @post.offered_item.presence || @post.body) %>
+          </section>
+        </div>
+      <% end %>
+
+      <!-- 写真・商品情報・投稿者 -->
+      <div class="col-12 col-md-6">
         <div class="post-card">
 
           <!-- 商品画像 -->
-          <% if @post.image.attached? %>
+          <% if @post.information? && @post.image.attached? %>
             <%= image_tag @post.image, class: "post-detail" %>
           <% end %>
 
-          <!-- 商品情報 -->
-          <div class="post-info-item">
-            <h3 class="post-info-title">商品情報</h3>
-            <p class="post-info-text"><%= @post.body %></p>
-          </div>
+          <% if @post.exchange_offer? %>
+            <section aria-label="交換内容">
+              <h2 class="h4 fw-bold">交換内容</h2>
+              <div class="post-info-item">
+                <h3 class="post-info-title">譲れるもの</h3>
+                <p class="post-info-text fw-bold"><%= @post.offered_item.presence || @post.body %></p>
+              </div>
+              <div class="post-info-item">
+                <h3 class="post-info-title">欲しいもの</h3>
+                <p class="post-info-text fw-bold"><%= @post.wanted_item %></p>
+              </div>
+              <p class="mt-3">状態：<strong><%= @post.draft? ? "下書き" : (@post.accepting_exchanges? ? "募集中" : "受付終了") %></strong></p>
+            </section>
+          <% else %>
+            <div class="post-info-item">
+              <h3 class="post-info-title">商品情報</h3>
+              <p class="post-info-text"><%= @post.body %></p>
+            </div>
+          <% end %>
+
+          <% if @post.memo.present? %>
+            <div class="post-info-item">
+              <h3 class="post-info-title">メモ</h3>
+              <p class="post-info-text" style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= @post.memo %></p>
+            </div>
+          <% end %>
 
           <!-- カテゴリー -->
           <div class="post-info-item">
@@ -36,22 +76,9 @@
             <p class="post-info-text"><%= @post.category.name %></p>
           </div>
           
-          <!-- 位置情報 -->
-          <div class="post-info-item">
-            <h3 class="post-info-title">位置情報</h3>
-            <p class="post-info-text">📍 <%= @post.location %></p>
-          </div>
-          
-          <!-- 投稿日 -->
-          <div class="post-info-item">
-            <h3 class="post-info-title">投稿日</h3>
-            <p class="post-info-text"><%= @post.created_at.strftime("%Y/%m/%d %H:%M") %></p>
-          </div>
-          
-          <!-- 更新日 -->
-          <div class="post-info-item">
-            <h3 class="post-info-title">更新日</h3>
-            <p class="post-info-text"><%= @post.updated_at.strftime("%Y/%m/%d %H:%M") %></p>
+          <div class="post-info-item d-flex flex-wrap gap-2 column-gap-3 small text-secondary">
+            <span>投稿日：<time datetime="<%= @post.created_at.iso8601 %>"><%= @post.created_at.strftime("%Y/%m/%d %H:%M") %></time></span>
+            <span>更新日：<time datetime="<%= @post.updated_at.iso8601 %>"><%= @post.updated_at.strftime("%Y/%m/%d %H:%M") %></time></span>
           </div>
 
           <!-- いいね・投稿者 -->
@@ -100,7 +127,7 @@
           </div>
 
           <!-- 編集・削除 -->
-          <% if @post.user == current_user %>
+          <% if @post.user == current_user && !@post.committed_exchange? %>
             <div class="post-info-actions">
 
               <%= link_to "編集する",
@@ -121,8 +148,14 @@
         </div>
       </div>
 
-      <!-- 右側：コメント -->
-      <div class="col-md-6">
+      <% if @post.exchange_offer? %>
+        <div class="col-12">
+          <%= render "exchange_details", post: @post %>
+        </div>
+      <% end %>
+
+      <!-- 投稿情報の下：コメント -->
+      <div class="col-12">
         <div class="comment-card">
 
           <h3 class="comment-title">
@@ -204,9 +237,9 @@
 
     <!-- 投稿一覧へ戻る -->
     <div class="text-center mt-4">
-      <%= link_to "← 投稿一覧ページへ",
-          posts_path,
-          class: "btn btn-dark px-5 py-2" %>
+      <%= link_to(@post.exchange_offer? ? "← 交換募集へ戻る" : "← 販売場所を探す",
+          @post.exchange_offer? ? offers_posts_path : posts_path,
+          class: "btn btn-dark px-5 py-2") %>
     </div>
 
   </div>

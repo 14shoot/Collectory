@@ -1,19 +1,20 @@
 class CommentsController < ApplicationController
     def create
-        post = Post.find(params[:post_id])
+        post = Post.visible_to(current_user).find(params[:post_id])
         @comment = current_user.comments.new(comment_params)
         @comment.post_id = post.id
         if @comment.save
             redirect_to post_path(post)
         else
-            @post = Post.find(params[:post_id])
+            @post = post
             @comments = @post.comments.page(params[:page]).per(7).reverse_order
             render 'posts/show', status: :unprocessable_entity
         end
     end
 
     def destroy
-        Comment.find_by(id: params[:id], post_id: params[:post_id]).destroy
+        post = Post.visible_to(current_user).find(params[:post_id])
+        current_user.comments.where(post_id: post.id).find(params[:id]).destroy
         redirect_to post_path(params[:post_id])
     end
 
@@ -22,4 +23,3 @@ class CommentsController < ApplicationController
         params.require(:comment).permit(:comment)
     end
 end
-

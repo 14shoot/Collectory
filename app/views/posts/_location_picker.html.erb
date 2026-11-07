@@ -1,0 +1,16 @@
+<fieldset>
+<div class="mb-4" data-controller="place-picker"
+     data-place-picker-api-key-value="<%= google_maps_api_key %>"
+     data-place-picker-editable-value="true">
+  <h3 class="h6">場所を選択</h3>
+  <div data-place-picker-target="search" class="mb-3"></div>
+  <p data-place-picker-target="status" role="status" aria-live="polite" tabindex="-1">場所の検索を準備しています…</p>
+  <p>選択中の場所：<span data-place-picker-target="selection"><%= f.object.location.presence || "未選択" %></span></p>
+  <%= f.hidden_field :location, data: { place_picker_target: "location" } %>
+  <%= f.hidden_field :google_place_id, data: { place_picker_target: "placeId" } %>
+  <%= f.hidden_field :latitude, data: { place_picker_target: "latitude" } %>
+  <%= f.hidden_field :longitude, data: { place_picker_target: "longitude" } %>
+  <div data-place-picker-target="map" style="height: 300px; width: 100%;" aria-label="選択した場所の地図"></div>
+  <noscript><p>場所の選択にはJavaScriptを有効にしてください。</p></noscript>
+</div>
+</fieldset>

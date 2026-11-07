@@ -1,0 +1,7 @@
+<%= f.hidden_field :kind %>
+<% if f.object.exchange_offer? %>
+  <div class="mb-4">
+    <%= f.label :wanted_item, "欲しいもの（必須）", class: "form-label" %>
+    <%= f.text_field :wanted_item, maxlength: 100, class: "form-control", required: true %>
+  </div>
+<% end %>

@@ -10,12 +10,21 @@ Rails.application.routes.draw do
   end
 
   resources :posts do
+    resources :exchanges, only: [:create]
     resources :comments, only: [:create, :destroy]
     resource :favorites, only: [:create, :destroy]
   
     collection do
+      get :offers
       get :drafts
+      get :ranking
+      get :recommended
     end
+  end
+
+  resources :exchanges, only: [:index, :show, :update] do
+    post :conversation, on: :member
+    resources :reviews, only: [:create]
   end
 
   #DM

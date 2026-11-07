@@ -1,68 +1,31 @@
 <div class="cover-index">
   <div class="container py-5">
 
-    <h1 class="text-center mb-4">投稿一覧</h1>
-
-    <!-- 検索・カテゴリー絞り込み -->
-    <div class="search-area mb-5">
-      <%= form_with url: posts_path, method: :get, local: true do |f| %>
-
-        <div class="row g-2 justify-content-center">
-
-          <div class="col-md-5">
-            <%= f.text_field :search,
-                value: params[:search],
-                class: "form-control",
-                placeholder: "商品名を検索" %>
-          </div>
-
-          <div class="col-md-4">
-            <%= f.collection_select :category_id,
-                Category.all,
-                :id,
-                :name,
-                { include_blank: "すべてのカテゴリー",
-                  selected: params[:category_id] },
-                { class: "form-select" } %>
-          </div>
-
-          <div class="col-md-2">
-            <%= f.submit "検索する",
-                name: nil,
-                class: "btn btn-success w-100" %>
-          </div>
-
-        </div>
-
-      <% end %>
+    <% if @exchange_listing %>
+      <div class="text-center mb-3">
+        <p class="text-secondary mb-2">Collectory 交換ひろば</p>
+      </div>
+    <% end %>
+    <h1 class="text-center mb-4"><%= @listing_title || "投稿一覧" %></h1>
+    <div>
+      <%= link_to(@exchange_listing ? "交換を募集する" : "見つけた情報を投稿", new_post_path(kind: @exchange_listing ? "exchange_offer" : "information"), class: "btn btn-success post-create-floating") %>
     </div>
 
+    <% if @posts.empty? %><p class="text-center">条件に合う投稿はありません。</p><% end %>
     <!-- 投稿一覧 -->
     <div class="row g-4">
 
-      <% @posts.each do |post| %>
+      <% @posts.each_with_index do |post, index| %>
 
-        <div class="col-6 col-md-4 col-lg-3">
-
-          <%= link_to post_path(post), class: "post-index-link" do %>
-
-            <div class="post-index-card">
-
-              <% if post.image.attached? %>
-                <%= image_tag post.image, class: "post-thumb" %>
-              <% else %>
-                <%= image_tag "no_image.jpg", class: "post-thumb" %>
-              <% end %>
-
-              <p class="post-index-title">
-                <%= post.body %>
-              </p>
-
-            </div>
-
-          <% end %>
-
-        </div>
+        <% if post.information? %>
+          <div class="col-12">
+            <%= render "location_result", post: post, index: index %>
+          </div>
+        <% else %>
+          <div class="col-12 col-lg-6">
+            <%= render "exchange_result", post: post, index: index %>
+          </div>
+        <% end %>
 
       <% end %>
 
@@ -72,6 +35,7 @@
     <div class="d-flex justify-content-center mt-5">
       <%= paginate @posts %>
     </div>
+
 
   </div>
 </div>

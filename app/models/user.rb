@@ -3,6 +3,10 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+  has_many :owned_exchanges, class_name: "Exchange", foreign_key: :owner_id, dependent: :restrict_with_error
+  has_many :requested_exchanges, class_name: "Exchange", foreign_key: :requester_id, dependent: :restrict_with_error
+  has_many :received_reviews, class_name: "Review", foreign_key: :recipient_id, dependent: :restrict_with_error
+  has_many :written_reviews, class_name: "Review", foreign_key: :reviewer_id, dependent: :restrict_with_error
   has_many :posts, dependent: :destroy
   has_many :comments, dependent: :destroy
   has_many :favorites, dependent: :destroy
