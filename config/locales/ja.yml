@@ -15,6 +15,11 @@ ja:
         kind: "投稿の種類"
         offered_item: "譲れるもの"
         wanted_item: "欲しいもの"
+      user:
+        name: "名前"
+        email: "Eメール"
+        password: "パスワード"
+        password_confirmation: "パスワード（確認）"
       exchange:
         proposal: "申請内容"
         requester_id: "申請者"
