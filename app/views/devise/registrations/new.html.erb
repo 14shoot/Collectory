@@ -1,61 +1,42 @@
-<div class="bg">
-  <div class="box">
-    <div class="box-inner">
+<div class="auth-page">
+  <header class="auth-header">
+    <%= link_to root_path, class: "auth-logo" do %>Collectory<span>.</span><% end %>
+    <%= link_to "トップへ戻る", root_path, class: "auth-back" %>
+  </header>
 
-      <%= form_with model: resource,
-                    as: resource_name,
-                    url: registration_path(resource_name),
-                    id: 'new_user',
-                    class: 'new_user',
-                    local: true do |f| %>
+  <main class="auth-layout">
+    <div class="auth-intro">
+      <p class="auth-eyebrow">WELCOME TO COLLECTORY</p>
+      <h1>好きなものを、<br><span>一緒に見つけよう。</span></h1>
+      <p>みんなの発見をたよりに、<br>お気に入りを探しにいこう。</p>
+      <div class="auth-photo"><%= image_tag "home/flower_stickers.png", alt: "", aria: { hidden: true } %><span>ちいさな発見を、あつめよう。</span></div>
+    </div>
 
-        <%= render "devise/shared/error_messages", resource: resource %>
-
-        <h1>新規登録</h1>
-
-        <div class="box-name">
-          <%= f.label :name, "名前" %><br>
-          <%= f.text_field :name, autofocus: true %>
+    <section class="auth-card" aria-labelledby="signup-title">
+      <h2 id="signup-title">新規登録</h2>
+      <p class="auth-description">アカウントを作って、Collectoryをはじめよう。</p>
+      <%= form_with model: resource, as: resource_name, url: registration_path(resource_name), id: "new_user", class: "auth-form", local: true do |f| %>
+        <div class="auth-errors"><%= render "devise/shared/error_messages", resource: resource %></div>
+        <div class="auth-field">
+          <%= f.label :name, "名前" %>
+          <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
         </div>
-
-        <div class="box-email">
-          <%= f.label :email, "Eメール" %><br>
+        <div class="auth-field">
+          <%= f.label :email, "メールアドレス" %>
           <%= f.email_field :email, autocomplete: "email" %>
         </div>
-
-        <div class="box-password">
+        <div class="auth-field">
           <%= f.label :password, "パスワード" %>
-
-          <% if @minimum_password_length %>
-            <em>(<%= @minimum_password_length %> characters minimum)</em>
-          <% end %>
-
-          <br>
-
+          <% if @minimum_password_length %><p class="auth-hint"><%= @minimum_password_length %>文字以上で入力してください</p><% end %>
           <%= f.password_field :password, autocomplete: "new-password" %>
         </div>
-
-        <div class="box-password">
-          <%= f.label :password_confirmation, "パスワード(確認)" %><br>
+        <div class="auth-field">
+          <%= f.label :password_confirmation, "パスワード（確認）" %>
           <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
         </div>
-
-        <div class="box-login">
-          <%= f.submit "新規登録" %>
-        </div>
-
+        <%= f.submit "新規登録", class: "auth-submit" %>
       <% end %>
-
-      <div class="box-newusr">
-        <p>
-          <span>----------</span>
-          すでに登録されていますか？
-          <span>----------</span>
-        </p>
-
-        <%= link_to "ログイン", new_user_session_path %>
-      </div>
-
-    </div>
-  </div>
+      <p class="auth-switch">すでにアカウントをお持ちの方は <%= link_to "ログイン", new_user_session_path %></p>
+    </section>
+  </main>
 </div>

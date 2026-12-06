@@ -13,33 +13,33 @@
 
   <body>
     <% if user_signed_in? %>
+      <% exchange_context = @exchange_listing || controller_name.in?(["exchanges", "reviews"]) || (controller_name == "posts" && @post&.exchange_offer?) %>
       <div class="sticky-top">
-        <header class="site-header py-3">
-          <%= link_to "Collectory", root_path, class: "site-header-logo text-white nav-link", aria: { label: "Collectory トップへ戻る" } %>
+        <header class="site-header py-3 <%= "site-header--exchange" if exchange_context %>">
+          <%= link_to "Collectory", root_path, class: "site-header-logo nav-link", aria: { label: "Collectory トップへ戻る" } %>
           <%= render "layouts/header_search" %>
           <nav class="site-header-menu" aria-label="アカウントメニュー">
-            <%= link_to "マイページ", user_path(current_user.id), class: "text-white nav-link" %>
-            <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-white nav-link" %>
+            <%= link_to "マイページ", user_path(current_user.id), class: "site-header-link nav-link" %>
+            <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete }, class: "site-header-link nav-link" %>
           </nav>
         </header>
-        <% if @exchange_listing || controller_name == "exchanges" || controller_name == "reviews" || (controller_name == "posts" && @post&.exchange_offer?) %>
-          <aside class="py-3 px-3 border-bottom" style="background-color: #fff3e6; color: #783b08;" aria-label="販売場所探しのご案内">
-            <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2 gap-md-3 fs-6">
-              <span class="fw-semibold">欲しいガチャやシールのお店を探そう</span>
-              <%= link_to "← 販売場所探しへ", posts_path, class: "fw-bold text-nowrap", style: "color: #783b08;" %>
+        <% hide_area_switch = (controller_name == "users" && action_name == "show" && @user == current_user) || controller_name == "rooms" || (controller_name == "posts" && action_name == "drafts") || (controller_name == "users" && action_name.in?(["index", "follows", "followers"])) || (controller_name == "exchanges" && action_name == "index") %>
+        <% unless hide_area_switch %>
+          <nav class="area-switch" aria-label="販売場所と交換ひろばの切り替え">
+            <div class="area-switch-tabs">
+              <%= link_to posts_path, class: "area-switch-tab area-switch-tab--sales #{'is-current' unless exchange_context}", aria: { current: ("page" unless exchange_context) } do %>
+                <span aria-hidden="true">⌖</span> 販売場所を探す
+              <% end %>
+              <%= link_to offers_posts_path, class: "area-switch-tab area-switch-tab--exchange #{'is-current' if exchange_context}", aria: { current: ("page" if exchange_context) } do %>
+                <span aria-hidden="true">⇄</span> 交換ひろば
+              <% end %>
             </div>
-          </aside>
-        <% else %>
-          <aside class="py-3 px-3 border-bottom" style="background-color: #fff3e6; color: #783b08;" aria-label="交換ひろばのご案内">
-            <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2 gap-md-3 fs-6">
-              <span class="fw-semibold">ダブったガチャやシールを交換しよう</span>
-              <%= link_to "交換ひろばへ →", offers_posts_path, class: "fw-bold text-nowrap", style: "color: #783b08;" %>
-            </div>
-          </aside>
+          </nav>
         <% end %>
       </div>
     <% end %>
     <% flash.each do |type, message| %>
+      <% next if controller_name == "sessions" && action_name == "new" && type.to_s == "alert" %>
       <div class="container mt-3 alert <%= type == "alert" ? "alert-danger" : "alert-success" %>" role="alert"><%= message %></div>
     <% end %>
     <%= yield %>

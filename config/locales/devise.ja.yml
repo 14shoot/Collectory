@@ -1,9 +1,12 @@
 ja:
-  activerecord:
-    errors:
-      models:
-        user:
-          attributes:
-            email: "Eメールを入力してください。"
-            password: "パスワードを入力してください。"
-            name: "名前を入力してください。"
+  devise:
+    failure:
+      invalid: "正しいメールアドレスとパスワードを入力してください"
+      not_found_in_database: "正しいメールアドレスとパスワードを入力してください"
+  errors:
+    messages:
+      not_found: "が登録されていません。登録済みのメールアドレスを入力してください"
+      invalid: "を正しく入力してください"
+      confirmation: "が一致しません。同じ内容を入力してください"
+      too_short: "は%{count}文字以上で入力してください"
+      taken: "はすでに登録されています。別のメールアドレスを入力してください"

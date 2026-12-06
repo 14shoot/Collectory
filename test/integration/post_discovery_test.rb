@@ -14,20 +14,6 @@ class PostDiscoveryTest < ActionDispatch::IntegrationTest
     sign_in @viewer
   end
 
-  test "ranking orders by favorites and excludes drafts" do
-    older = create_post(@author, created_at: 2.days.ago)
-    newer = create_post(@author)
-    draft = create_post(@author, status: :draft)
-    @viewer.favorites.create!(post: older)
-    @viewer.favorites.create!(post: draft)
-    get ranking_posts_url
-    assert_response :success
-    assert_select ".post-index-link" do |links|
-      assert_equal [ post_path(older), post_path(newer) ], links.map { |link| link["href"] }
-    end
-    assert_includes response.body, "1位"
-  end
-
   test "recommendations use posted and liked categories and exclude own liked and draft posts" do
     create_post(@viewer)
     candidate = create_post(@author)
@@ -70,9 +56,8 @@ class PostDiscoveryTest < ActionDispatch::IntegrationTest
     assert_select "h1", text: "販売場所を探す"
     assert_select ".post-index-link[href='#{post_path(sale)}']"
     assert_select ".post-index-link[href='#{post_path(offer)}']", count: 0
-    assert_select "a[href='#{ranking_posts_path}']", count: 0
     get offers_posts_url
-    assert_select "h1", text: "交換募集"
+    assert_select "h1", text: "交換ひろば"
     assert_select ".post-index-link[href='#{post_path(offer)}']"
     assert_select ".post-index-link[href='#{post_path(sale)}']", count: 0
     assert_select "input[name='location']", count: 0
@@ -92,7 +77,7 @@ class PostDiscoveryTest < ActionDispatch::IntegrationTest
     sign_out @viewer
     get root_url
     assert_response :success
-    assert_includes response.body, "販売場所を探そう"
+    assert_includes response.body, "販売場所を探す"
     get offers_posts_url
     assert_redirected_to new_user_session_url
   end
@@ -101,9 +86,8 @@ class PostDiscoveryTest < ActionDispatch::IntegrationTest
     get recommended_posts_url
     assert_includes response.body, "条件に合う投稿はありません"
     13.times { create_post(@author) }
-    get ranking_posts_url, params: { page: 2 }
+    get posts_url, params: { page: 2, sort: "likes" }
     assert_select ".post-index-link", count: 1
-    assert_includes response.body, "13位"
   end
 
   test "exchange offer uses product name and requires wanted item" do
@@ -159,8 +143,6 @@ class PostDiscoveryTest < ActionDispatch::IntegrationTest
 
   test "discovery pages require login" do
     sign_out @viewer
-    get ranking_posts_url
-    assert_redirected_to new_user_session_url
     get recommended_posts_url
     assert_redirected_to new_user_session_url
   end

@@ -1,0 +1,18 @@
+<% if users.empty? %>
+  <p class="user-directory-empty"><%= empty_message %></p>
+<% else %>
+  <div class="user-directory-list">
+    <% users.each do |user| %>
+      <%= link_to user_path(user), class: "user-directory-card" do %>
+        <%= image_tag(user.profile_image.attached? ? user.profile_image : "no_image.svg", class: "user-directory-avatar", alt: "") %>
+        <div class="user-directory-info">
+          <h2><%= user.name %></h2>
+          <p><%= user.profile.presence || "自己紹介はまだありません。" %></p>
+          <span><%= user.posts.published.count %> 投稿</span>
+        </div>
+        <span class="user-directory-action">プロフィールを見る <span aria-hidden="true">›</span></span>
+      <% end %>
+    <% end %>
+  </div>
+  <div class="d-flex justify-content-center mt-4"><%= paginate users %></div>
+<% end %>

@@ -1,10 +1,16 @@
 <div class="container mt-4 pb-5">
     <% partner = @room.users.find { |user| user.id != current_user.id } %>
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-      <h1 class="h4 mb-0"><%= partner ? "#{partner.name}さんとのDM" : "DM" %></h1>
+    <div class="dm-header mb-4">
       <%= link_to "DM一覧へ戻る", rooms_path, class: "btn btn-outline-secondary" %>
+      <% if partner %>
+        <div class="dm-partner">
+          <%= link_to user_path(partner), class: "dm-profile-link", aria: { label: "#{partner.name}さんのプロフィール" } do %>
+            <%= image_tag(partner.profile_image.attached? ? partner.profile_image : "no_image.svg", size: "56x56", class: "rounded-circle dm-partner-avatar", alt: "") %>
+          <% end %>
+          <strong><%= partner.name %></strong>
+        </div>
+      <% end %>
     </div>
-    <% if partner %><p><%= link_to "相手のプロフィール", user_path(partner), class: "link-secondary" %></p><% end %>
     <% related_exchanges = exchanges_with_partner(partner) %>
     <% active_exchanges = related_exchanges.select(&:accepted?) %>
     <% if active_exchanges.any? %>
@@ -61,14 +67,8 @@
             <div class="dm-message">
   
               <div class="d-flex align-items-center mb-1">
-                <% if message.user.profile_image.attached? %>
-                  <%= image_tag message.user.profile_image,
-                                size: "40x40",
-                                class: "rounded-circle me-2" %>
-                <% else %>
-                  <%= image_tag "no_image.svg",
-                                size: "40x40",
-                                class: "rounded-circle me-2" %>
+                <%= link_to user_path(message.user), class: "dm-profile-link me-2", aria: { label: "#{message.user.name}さんのプロフィール" } do %>
+                  <%= image_tag(message.user.profile_image.attached? ? message.user.profile_image : "no_image.svg", size: "40x40", class: "rounded-circle", alt: "") %>
                 <% end %>
   
                 <strong><%= message.user.name %></strong>

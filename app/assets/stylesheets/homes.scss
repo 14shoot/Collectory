@@ -1,21 +1,303 @@
-.title{
-    font-family: cursive;
+.home-page {
+  background: #f8f6ee;
+  color: #293d35;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 
-.sub-title{
-    font-family: serif;
+.home-header {
+  max-width: 1440px;
+  margin: auto;
+  padding: 25px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.cover{
-    height: 100%;
-    width: 100%;
-    display: table;
-    background-color: rgba(255,255,255,0.4);
-    background-blend-mode: lighten;
-    background-size: 100% 100%;
+.home-logo {
+  color: #293d35;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: -.05em;
+  text-decoration: none;
 }
 
-.text-center{
-    display: table-cell;
-    vertical-align: middle;
+.home-logo span {
+  color: #e4896d;
+}
+
+.home-header nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.home-header-login {
+  color: #293d35;
+  text-decoration: none;
+}
+
+.home-header-signup {
+  color: #fff;
+  background: #365c4c;
+  border-radius: 99px;
+  padding: 11px 22px;
+  text-decoration: none;
+}
+
+.home-hero {
+  max-width: 1440px;
+  min-height: 590px;
+  margin: auto;
+  padding: 55px 8% 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.home-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: .08em;
+  color: #668273;
+}
+
+.home-eyebrow span {
+  width: 26px;
+  height: 2px;
+  background: #e4896d;
+}
+
+.home-hero h1 {
+  margin: 28px 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(40px, 4.3vw, 64px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+
+.home-hero h1 em {
+  color: #e0876d;
+  font-style: normal;
+}
+
+.home-intro {
+  font-size: 16px;
+  line-height: 2.1;
+  color: #5d6b61;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.home-primary, .home-secondary {
+  display: inline-block;
+  padding: 15px 28px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 15px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.home-primary {
+  background: #365c4c;
+  color: white;
+}
+
+.home-secondary {
+  border: 1px solid #a7b3a9;
+  color: #365c4c;
+}
+
+.home-note {
+  margin-top: 18px;
+  color: #879488;
+  font-size: 13px;
+}
+
+.home-collage {
+  position: relative;
+  height: 450px;
+}
+
+.home-photo {
+  position: absolute;
+  background: #fff;
+  padding: 10px 10px 36px;
+  box-shadow: 0 12px 35px #30453820;
+}
+
+.home-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-photo span {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  color: #78877b;
+  font-size: 11px;
+}
+
+.home-photo-main {
+  width: 60%;
+  height: 78%;
+  top: 8%;
+  left: 19%;
+  transform: rotate(4deg);
+}
+
+.home-photo-sticker {
+  width: 39%;
+  height: 41%;
+  bottom: 1%;
+  left: 0;
+  transform: rotate(-9deg);
+}
+
+.home-photo-rabbit {
+  width: 33%;
+  height: 39%;
+  right: 0;
+  bottom: 4%;
+  padding-bottom: 10px;
+  transform: rotate(8deg);
+}
+
+.home-stamp {
+  position: absolute;
+  top: 2%;
+  right: 4%;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: #e8a187;
+  color: white;
+  text-align: center;
+  font: bold 13px/1.1 Georgia, serif;
+  transform: rotate(15deg);
+}
+
+.home-sparkle {
+  position: absolute;
+  left: 5%;
+  top: 13%;
+  font-size: 43px;
+  color: #e5a68d;
+}
+
+.home-about {
+  background: #e9eee5;
+  padding: 65px 8%;
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, 1fr);
+  gap: 35px;
+}
+
+.home-about-heading > p {
+  color: #e0876d;
+  font: bold 12px Georgia, serif;
+  letter-spacing: .12em;
+}
+
+.home-about h2 {
+  font: bold 23px/1.6 "Yu Mincho", serif;
+}
+
+.home-feature-icon {
+  color: #d4866e;
+  font-size: 30px;
+}
+
+.home-feature h3 {
+  margin: 12px 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.home-feature p {
+  color: #617268;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-mobile-break {
+  display: none;
+}
+
+.home-page a:hover {
+  color: #e0876d !important;
+}
+
+.home-page .home-primary:hover, .home-page .home-header-signup:hover {
+  color: white !important;
+  background: #4e7463;
+}
+
+@media (max-width: 767px) {
+  .home-header {
+    padding: 20px 6%;
+  }
+  .home-logo {
+    font-size: 30px;
+  }
+  .home-header nav {
+    gap: 15px;
+    font-size: 13px;
+  }
+  .home-header-signup {
+    padding: 9px 16px;
+  }
+  .home-hero {
+    grid-template-columns: 1fr;
+    padding: 40px 7% 60px;
+    gap: 10px;
+  }
+  .home-hero h1 {
+    margin: 22px 0;
+  }
+  .home-mobile-break {
+    display: initial;
+  }
+  .home-collage {
+    height: 330px;
+    margin-top: 20px;
+  }
+  .home-about {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 50px 7%;
+  }
+  .home-feature {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .home-feature-icon {
+    width: 35px;
+    flex-shrink: 0;
+  }
+  .home-feature h3 {
+    margin: 5px 0 8px;
+  }
+  .home-feature p {
+    margin: 0;
+  }
 }

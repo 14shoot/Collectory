@@ -1,7 +1,7 @@
 <%= link_to post_path(post), class: "post-index-link exchange-result" do %>
   <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
-    <span class="small text-secondary">交換募集<% if action_name == "ranking" %> ・ <%= (@posts.current_page - 1) * @posts.limit_value + index + 1 %>位<% end %></span>
-    <span class="badge bg-light text-dark border"><%= post.accepting_exchanges? ? "募集中" : "受付終了" %></span>
+    <span class="exchange-result-kind">交換募集</span>
+    <span class="exchange-result-status <%= "is-closed" unless post.accepting_exchanges? %>"><%= post.accepting_exchanges? ? "募集中" : "受付終了" %></span>
   </div>
   <div class="exchange-result-items">
     <%= image_tag(post.image.attached? ? post.image : "no_image.svg", class: "exchange-result-photo", alt: post.offered_item.presence || post.body, loading: "lazy") %>

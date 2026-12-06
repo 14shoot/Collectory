@@ -1,8 +1,13 @@
-<div class="cover-user-index">
-    <div class="container d-flex flex-column align-items-center">
-      <div class="row mt-5">
-        <h1 class="font-weight-normal">フォロー一覧</h1>
+<div class="user-directory">
+  <div class="container user-directory-inner">
+    <div class="user-directory-heading">
+      <div>
+        <p class="user-directory-eyebrow">COLLECTORY COMMUNITY</p>
+        <h1>フォロー一覧</h1>
+        <p>フォローしているユーザーを確認できます。</p>
       </div>
-      <%=render 'index', users: @users, user: @user %>
+      <%= link_to "プロフィールへ戻る", user_path(@user), class: "user-directory-back" %>
     </div>
+    <%= render "directory_list", users: @users, empty_message: "フォローしているユーザーはまだいません。" %>
   </div>
+</div>

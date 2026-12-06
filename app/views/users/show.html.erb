@@ -11,6 +11,7 @@
         <div class="d-flex flex-wrap gap-3 small">
           <%= link_to "フォロー #{@following_users.count}", follows_user_path(@user), class: "link-secondary" %>
           <%= link_to "フォロワー #{@follower_users.count}", followers_user_path(@user), class: "link-secondary" %>
+          <a href="#reviews" class="dashboard-review-link">取引の評価を見る</a>
         </div>
       </div>
       <div class="d-flex flex-wrap gap-2">
@@ -42,9 +43,9 @@
 
     <% if own_profile %>
       <nav class="row g-3 mb-4" aria-label="自分の活動">
-        <% [["下書き一覧", "作成途中の投稿を確認", drafts_posts_path, "✎"], ["DM一覧", "メッセージを確認", rooms_path, "✉"], ["交換の状況", "申請・進行中の交換を確認", exchanges_path, "⇄"]].each do |label, description, path, icon| %>
+        <% [["下書き一覧", "作成途中の投稿を確認", drafts_posts_path, "✎", "drafts"], ["DM一覧", "メッセージを確認", rooms_path, "✉", "messages"], ["交換の状況", "申請・進行中の交換を確認", exchanges_path, "⇄", "exchange"]].each do |label, description, path, icon, kind| %>
           <div class="col-12 col-md-4">
-            <%= link_to path, class: "dashboard-action dashboard-panel" do %>
+            <%= link_to path, class: "dashboard-action dashboard-panel dashboard-action--#{kind}" do %>
               <span class="dashboard-action-icon" aria-hidden="true"><%= icon %></span>
               <span><strong class="d-block"><%= label %></strong><small class="text-secondary"><%= description %></small></span>
               <span class="ms-auto" aria-hidden="true">›</span>
@@ -65,11 +66,11 @@
           <%= image_tag(post.image.attached? ? post.image : "no_image.svg", class: "dashboard-post-photo", alt: post.body, loading: "lazy") %>
           <div class="dashboard-post-info">
             <div class="d-flex flex-wrap gap-2 mb-1">
-              <span class="badge bg-light text-dark border"><%= post.exchange_offer? ? "交換募集" : "販売情報" %></span>
+              <span class="dashboard-kind <%= post.exchange_offer? ? "dashboard-kind--exchange" : "dashboard-kind--information" %>"><%= post.exchange_offer? ? "交換募集" : "販売情報" %></span>
               <% if post.draft? %><span class="badge text-bg-secondary">下書き</span><% end %>
             </div>
             <h3 class="h6 fw-bold mb-1"><%= post.body %></h3>
-            <% if post.information? %><p class="small text-secondary mb-1">📍 <%= post.location %></p><% end %>
+            <% if post.information? %><p class="small text-secondary mb-1">📍 <%= post.location.to_s.partition(" / ").first %></p><% end %>
             <div class="d-flex flex-wrap gap-3 small text-secondary">
               <time datetime="<%= post.created_at.iso8601 %>"><%= post.created_at.strftime("%Y/%m/%d") %></time>
               <span>♡ <%= post.favorites.size %></span>

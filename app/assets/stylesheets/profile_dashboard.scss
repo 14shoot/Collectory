@@ -1,12 +1,12 @@
 .profile-dashboard {
-  background: #f8f9fa;
+  background: #fbfaf6;
   min-height: 100vh;
 
   > .container { max-width: 1040px; }
 
   .dashboard-panel {
     background: #fff;
-    border: 1px solid #dee2e6;
+    border: 1px solid #e1e9dd;
     border-radius: 6px;
     padding: 24px;
   }
@@ -35,7 +35,7 @@
   }
   .dashboard-stat-posts, .dashboard-stat-likes {
     background: #fff;
-    border: 1px solid #dee2e6;
+    border: 1px solid #e1e9dd;
   }
 
   .dashboard-action, .dashboard-post { color: #333; text-decoration: none; }
@@ -44,7 +44,7 @@
   .dashboard-action:hover, .dashboard-post:hover, .dashboard-stat-posts:hover {
     color: #333 !important;
     text-decoration: none;
-    background-color: #f1f3f5;
+    background-color: #f2f7f0;
   }
   .dashboard-post { padding: 16px; }
   .dashboard-post-photo { width: 96px; height: 80px; object-fit: contain; border-radius: 8px; background: #f8f9fa; flex-shrink: 0; }
@@ -58,4 +58,196 @@
     .dashboard-post-photo { width: 64px; height: 64px; }
     .dashboard-avatar { width: 72px; height: 72px; }
   }
+}
+
+.profile-dashboard {
+  .dashboard-review-link {
+    color: #365c4c;
+    font-weight: bold;
+  }
+
+  .dashboard-action {
+    transition: border-color .15s, background-color .15s;
+  }
+
+  .dashboard-action:hover,
+  .dashboard-action:focus-visible {
+    border-color: #82a58a;
+  }
+
+  .dashboard-action-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  .dashboard-action--drafts .dashboard-action-icon {
+    background: #e6eee2;
+    color: #365c4c;
+  }
+
+  .dashboard-action--messages .dashboard-action-icon {
+    background: #e6eff2;
+    color: #3d6877;
+  }
+
+  .dashboard-action--exchange .dashboard-action-icon {
+    background: #f9e6dc;
+    color: #99523f;
+  }
+
+  .dashboard-kind {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .dashboard-kind--information {
+    background: #e0eee0;
+    color: #315f43;
+  }
+
+  .dashboard-kind--exchange {
+    background: #f9e6dc;
+    color: #8b4735;
+  }
+}
+
+/* ユーザー一覧 */
+.user-directory {
+  min-height: 100vh;
+  padding: 36px 0 70px;
+  background: #fbfaf6;
+  color: #293d35;
+}
+
+.user-directory-inner {
+  max-width: 960px;
+}
+
+.user-directory-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.user-directory-heading h1 {
+  margin: 0 0 10px;
+  color: #203f30;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.user-directory-heading p:last-child {
+  margin: 0;
+  color: #526a5b;
+}
+
+.user-directory-eyebrow {
+  margin-bottom: 10px;
+  color: #a5533d;
+  font: bold 12px Georgia, serif;
+  letter-spacing: .1em;
+}
+
+.user-directory-back {
+  padding: 9px 16px;
+  border: 1px solid #a8bca9;
+  border-radius: 99px;
+  color: #365c4c;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.user-directory-list {
+  display: grid;
+  gap: 12px;
+}
+
+.user-directory-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border: 1px solid #e1e9dd;
+  border-radius: 14px;
+  background: #fff;
+  color: #293d35;
+  text-decoration: none;
+  box-shadow: 0 4px 16px #3045380a;
+}
+
+.user-directory-card:hover,
+.user-directory-card:focus-visible {
+  border-color: #91ae94;
+  background: #f7faf5;
+  color: #293d35 !important;
+  text-decoration: none;
+}
+
+.user-directory-avatar {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e6eee2;
+}
+
+.user-directory-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.user-directory-info h2 {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.user-directory-info p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0 0 8px;
+  color: #596b60;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.user-directory-info > span {
+  color: #577561;
+  font-size: 13px;
+}
+
+.user-directory-action {
+  color: #365c4c;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.user-directory-empty {
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+@media (max-width: 575px) {
+  .user-directory { padding-top: 26px; }
+  .user-directory-card { padding: 16px; gap: 14px; }
+  .user-directory-avatar { width: 56px; height: 56px; }
+  .user-directory-action { font-size: 0; }
+  .user-directory-action span { font-size: 24px; }
 }

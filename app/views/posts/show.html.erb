@@ -1,7 +1,7 @@
 <div class="cover-show">
   <div class="container py-5">
 
-    <h1 class="text-center mb-5"><%= @post.exchange_offer? ? "交換募集の詳細" : "販売情報の詳細" %></h1>
+    <h1 class="<%= @post.information? ? "post-information-heading" : "text-center mb-5" %>"><%= @post.exchange_offer? ? "交換募集の詳細" : "販売情報の詳細" %></h1>
 
     <!-- エラーメッセージ -->
     <% if @comment.errors.any? %>

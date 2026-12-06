@@ -1,12 +1,37 @@
-<div class="cover align-middle">
-    <div class="text-center">
-        <p class="sub title">欲しいガチャやシールの販売場所を探そう</p>
-        <h1 class="title mb-2">Collectory</h1>
-        <%= link_to new_user_registration_path do %>
-            <h2 class="btn btn-primary mr-2">新規登録</h2>
-        <% end %>
-        <%= link_to new_user_session_path do %>
-            <h2 class="btn btn-success ml-2">ログイン</h2>
-        <% end %>
-    </div>
+<div class="home-page">
+  <header class="home-header">
+    <a class="home-logo" href="<%= root_path %>">Collectory<span>.</span></a>
+    <nav aria-label="アカウント">
+      <%= link_to "ログイン", new_user_session_path, class: "home-header-login" %>
+      <%= link_to "新規登録", new_user_registration_path, class: "home-header-signup" %>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <p class="home-eyebrow"><span></span> みんなの発見が、だれかの宝物に。</p>
+        <h1>「見つけた！」を<br><em>あつめよう。</em></h1>
+        <p class="home-intro">欲しかったガチャやシール、どこにある？<br>みんなの発見をたよりに、<br class="home-mobile-break">お気に入りを探しにいこう。</p>
+        <div class="home-actions">
+          <%= link_to "無料ではじめる", new_user_registration_path, class: "home-primary" %>
+          <%= link_to "ログイン", new_user_session_path, class: "home-secondary" %>
+        </div>
+        <p class="home-note">あなたの「見つけた」も、ぜひ教えてね。</p>
+      </div>
+      <div class="home-collage" aria-label="ガチャやシールなどのコレクションのイメージ">
+        <div class="home-photo home-photo-main"><%= image_tag "home/cafe_capsule.png", alt: "カフェのカプセルトイ" %><span>ちいさな、ときめき。</span></div>
+        <div class="home-photo home-photo-sticker"><%= image_tag "home/flower_stickers.png", alt: "お花のシール" %><span>お気に入りを発見！</span></div>
+        <div class="home-photo home-photo-rabbit"><%= image_tag "home/rabbit_plush.png", alt: "うさぎのぬいぐるみ" %></div>
+        <span class="home-stamp" aria-hidden="true">GOOD<br>FIND!</span>
+        <span class="home-sparkle" aria-hidden="true">✳</span>
+      </div>
+    </section>
+    <section class="home-about" aria-labelledby="home-about-title">
+      <div class="home-about-heading"><p>WHAT IS COLLECTORY?</p><h2 id="home-about-title">好きなものが、<br>もっと見つかる場所。</h2></div>
+      <div class="home-feature"><span class="home-feature-icon">⌕</span><div><h3>販売場所を探す</h3><p>商品名や地域から、みんなが見つけたお店をチェック。</p></div></div>
+      <div class="home-feature"><span class="home-feature-icon">✎</span><div><h3>見つけた情報をシェア</h3><p>お店や売り場の情報を、コレクター同士で共有。</p></div></div>
+      <div class="home-feature"><span class="home-feature-icon">⇄</span><div><h3>交換相手を探す</h3><p>ダブったものは、欲しい人と交換することも。</p></div></div>
+    </section>
+  </main>
 </div>

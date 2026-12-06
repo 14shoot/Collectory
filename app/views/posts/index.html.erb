@@ -1,17 +1,27 @@
-<div class="cover-index">
+<div class="cover-index discovery-page <%= "exchange-listing-page" if @exchange_listing %>">
   <div class="container py-5">
 
-    <% if @exchange_listing %>
-      <div class="text-center mb-3">
-        <p class="text-secondary mb-2">Collectory 交換ひろば</p>
-      </div>
+    <div class="discovery-heading">
+      <% if @exchange_listing %>
+        <span class="exchange-heading-icon" aria-hidden="true">⇄</span>
+      <% else %>
+        <span class="discovery-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2" stroke="currentColor" stroke-width="2"/></svg></span>
+      <% end %>
+      <h1><%= @listing_title || "販売場所を探す" %></h1>
+    </div>
+    <% if %w[index offers].include?(action_name) %>
+      <% sort_filters = params.permit(:search, :category_id, :location).to_h %>
+      <nav class="listing-sort" aria-label="並び順">
+        <span>並び順</span>
+        <%= link_to "新着順", url_for(sort_filters.merge(only_path: true, controller: "posts", action: action_name)), class: ("is-current" unless params[:sort] == "likes"), aria: { current: ("page" unless params[:sort] == "likes") } %>
+        <%= link_to "いいね順", url_for(sort_filters.merge(only_path: true, controller: "posts", action: action_name, sort: "likes")), class: ("is-current" if params[:sort] == "likes"), aria: { current: ("page" if params[:sort] == "likes") } %>
+      </nav>
     <% end %>
-    <h1 class="text-center mb-4"><%= @listing_title || "投稿一覧" %></h1>
     <div>
       <%= link_to(@exchange_listing ? "交換を募集する" : "見つけた情報を投稿", new_post_path(kind: @exchange_listing ? "exchange_offer" : "information"), class: "btn btn-success post-create-floating") %>
     </div>
 
-    <% if @posts.empty? %><p class="text-center">条件に合う投稿はありません。</p><% end %>
+    <% if @posts.empty? %><p class="discovery-empty">条件に合う投稿はありません。検索条件を変えて探してみましょう。</p><% end %>
     <!-- 投稿一覧 -->
     <div class="row g-4">
 

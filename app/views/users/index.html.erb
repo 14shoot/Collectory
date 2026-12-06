@@ -1,8 +1,14 @@
-<div class="cover-user-index">
-    <div class="container d-flex flex-column align-items-center">
-        <div class="row mt-5">
-            <h1 class="font-weight-normal">ユーザ一覧</h1>
-        </div>
-        <%=render 'index', users: @users, user: @user %>
+<div class="user-directory">
+  <div class="container user-directory-inner">
+    <div class="user-directory-heading">
+      <div>
+        <p class="user-directory-eyebrow">COLLECTORY COMMUNITY</p>
+        <h1>ユーザーを探す</h1>
+        <p>みんなのプロフィールや投稿を見てみよう。</p>
+      </div>
+      <%= link_to "マイページへ", user_path(current_user), class: "user-directory-back" %>
     </div>
+
+    <%= render "directory_list", users: @users, empty_message: "ユーザーはまだいません。" %>
+  </div>
 </div>

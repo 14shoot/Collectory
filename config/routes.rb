@@ -17,7 +17,6 @@ Rails.application.routes.draw do
     collection do
       get :offers
       get :drafts
-      get :ranking
       get :recommended
     end
   end

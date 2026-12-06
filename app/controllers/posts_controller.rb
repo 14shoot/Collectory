@@ -20,25 +20,18 @@ class PostsController < ApplicationController
 
   def index
     if params[:kind] == "exchange_offer"
-      redirect_to offers_posts_path(params.permit(:search, :category_id, :page).to_h)
+      redirect_to offers_posts_path(params.permit(:search, :category_id, :sort, :page).to_h)
       return
     end
     @listing_title = "販売場所を探す"
-    @posts = filtered_posts(Post.published.information).order(created_at: :desc).page(params[:page]).per(12)
+    @posts = sort_listing(filtered_posts(Post.published.information)).page(params[:page]).per(12)
   end
 
   def offers
     @exchange_listing = true
-    @listing_title = "交換募集"
+    @listing_title = "交換ひろば"
     @listing_description = "ダブったものや譲れるものを投稿して、交換相手を探せます。"
-    @posts = filtered_posts(Post.published.exchange_offer).order(created_at: :desc).page(params[:page]).per(12)
-    render :index
-  end
-
-  def ranking
-    @listing_title = "人気ランキング"
-    @listing_description = "公開投稿を累計いいね数の多い順に表示します。同数の場合は新しい投稿が先です。"
-    @posts = filtered_posts.popular.page(params[:page]).per(12)
+    @posts = sort_listing(filtered_posts(Post.published.exchange_offer)).page(params[:page]).per(12)
     render :index
   end
 
@@ -85,6 +78,10 @@ class PostsController < ApplicationController
   end
 
   private
+
+  def sort_listing(scope)
+    params[:sort] == "likes" ? scope.popular : scope.order(created_at: :desc, id: :desc)
+  end
 
   def filtered_posts(scope = Post.published)
     if params[:search].present?

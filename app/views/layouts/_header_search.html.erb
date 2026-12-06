@@ -1,6 +1,9 @@
 <% exchange_search = @exchange_listing || controller_name.in?(["exchanges", "reviews"]) || (controller_name == "posts" && @post&.exchange_offer?) %>
 <div class="header-search" data-controller="header-search" data-action="keydown.esc->header-search#close click@window->header-search#closeOutside">
   <%= form_with url: exchange_search ? offers_posts_path : posts_path, method: :get, local: true, role: "search" do |f| %>
+    <% if params[:sort] == "likes" && %w[index offers].include?(action_name) %>
+      <%= hidden_field_tag :sort, "likes" %>
+    <% end %>
     <div class="input-group">
       <%= f.search_field :search, value: params[:search], placeholder: exchange_search ? "交換したい商品名で探す" : "商品名で探す", class: "form-control", aria: { label: "商品名" }, data: { action: "focus->header-search#open click->header-search#open", header_search_target: "input" } %>
       <%= f.submit "検索", name: nil, class: "btn btn-success" %>

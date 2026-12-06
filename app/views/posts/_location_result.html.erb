@@ -1,21 +1,18 @@
-<% place_name, _, address = post.location.to_s.partition(" / ") %>
+<% place_name, = post.location.to_s.partition(" / ") %>
 <article class="location-result">
   <%= link_to post_path(post), class: "post-index-link location-result-main" do %>
     <%= image_tag(post.image.attached? ? post.image : "no_image.svg", class: "location-result-photo", alt: post.body, loading: "lazy") %>
     <div class="location-result-info">
-      <% if action_name == "ranking" %>
-        <p class="small text-secondary mb-1"><%= (@posts.current_page - 1) * @posts.limit_value + index + 1 %>位</p>
-      <% end %>
-      <h2 class="location-result-name"><span aria-hidden="true">📍</span> <%= place_name %></h2>
-      <% if address.present? %><p class="location-result-address"><%= address %></p><% end %>
-      <p class="location-result-product"><%= post.body %></p>
+      <h2 class="location-result-product"><%= post.body %></h2>
+      <p class="location-result-name"><span aria-hidden="true">📍</span> <%= place_name %></p>
       <div class="location-result-meta">
+        <span class="location-result-category"><%= post.category.name %></span>
         <span>投稿日：<time datetime="<%= post.created_at.iso8601 %>"><%= post.created_at.strftime("%Y/%m/%d") %></time></span>
         <span aria-label="いいね <%= post.favorites.count %>件">♡ <%= post.favorites.count %></span>
       </div>
     </div>
   <% end %>
   <div class="location-result-actions">
-    <%= link_to "地図で見る ↗", google_maps_place_url(post), target: "_blank", rel: "noopener noreferrer", class: "btn btn-outline-success", aria: { label: "#{place_name}をGoogleマップで見る（新しいタブ）" } %>
+    <%= link_to "地図で見る", google_maps_place_url(post), target: "_blank", rel: "noopener noreferrer", class: "btn btn-outline-success", aria: { label: "#{place_name}をGoogleマップで見る（新しいタブ）" } %>
   </div>
 </article>

@@ -1,16 +1,33 @@
-<h2>Forgot your password?</h2>
+<div class="auth-page">
+  <header class="auth-header">
+    <%= link_to root_path, class: "auth-logo" do %>Collectory<span>.</span><% end %>
+    <%= link_to "トップへ戻る", root_path, class: "auth-back" %>
+  </header>
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+  <main class="auth-layout">
+    <div class="auth-intro">
+      <p class="auth-eyebrow">PASSWORD RESET</p>
+      <h1>また、好きなものを<br><span>探しにいこう。</span></h1>
+      <p>パスワードを再設定して、<br>Collectoryを楽しもう。</p>
+      <div class="auth-photo">
+        <%= image_tag "home/cafe_capsule.png", alt: "", aria: { hidden: true } %>
+        <span>お気に入りを探しにいこう。</span>
+      </div>
+    </div>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+    <section class="auth-card" aria-labelledby="password-reset-title">
+      <h2 id="password-reset-title">パスワードをお忘れの方</h2>
+      <p class="auth-reset-description">登録したメールアドレスを入力してください。パスワードを再設定するための案内をお送りします。</p>
 
-  <div class="actions">
-    <%= f.submit "Send me password reset instructions" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
+        <div class="auth-errors"><%= render "devise/shared/error_messages", resource: resource %></div>
+        <div class="auth-field">
+          <%= f.label :email, "メールアドレス" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+        </div>
+        <%= f.submit "再設定の案内を送る", class: "auth-submit" %>
+      <% end %>
+      <p class="auth-switch"><%= link_to "ログイン画面に戻る", new_user_session_path %></p>
+    </section>
+  </main>
+</div>

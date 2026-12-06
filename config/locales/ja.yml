@@ -17,7 +17,7 @@ ja:
         wanted_item: "欲しいもの"
       user:
         name: "名前"
-        email: "Eメール"
+        email: "メールアドレス"
         password: "パスワード"
         password_confirmation: "パスワード（確認）"
       exchange:
